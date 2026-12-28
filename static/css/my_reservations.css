@@ -1,0 +1,429 @@
+
+/* ======================================
+   FOODIE - MY RESERVATIONS
+   Premium Profile-Matching Design
+====================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+/* MAIN PAGE */
+
+.reservation-page {
+    width: 100%;
+    background: #ffffff;
+    padding: 0 20px 75px;
+    color: #24170f;
+    min-height: 500px;
+}
+
+/* ======================================
+   HERO BANNER
+====================================== */
+
+.reservation-heading {
+    background: #1e1007;
+    color: #ffffff;
+
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    margin-left: -50vw;
+
+    padding: 55px max(calc((100% - 1120px) / 2), 30px);
+    margin-bottom: 75px;
+
+    text-align: left;
+}
+
+.reservation-heading > span {
+    display: block;
+    color: #f47721;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.reservation-heading h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 4vw, 52px);
+    margin: 15px 0 8px;
+    color: #ffffff;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/* Smaller orange Reservations text */
+
+.reservation-heading h1 span {
+    display: inline;
+    color: #f47721;
+    font-size: 0.72em;
+    letter-spacing: 0.5px;
+}
+
+.reservation-heading p {
+    color: #ddd2c8;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* ======================================
+   RESERVATION CARD
+====================================== */
+
+.reservation-card {
+    max-width: 850px;
+    width: 100%;
+    margin: 0 auto 40px;
+
+    background: #ffffff;
+    border: 1px solid #eee8e0;
+    border-radius: 18px;
+
+    padding: 40px;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+
+    transition: box-shadow 0.3s ease;
+}
+
+.reservation-card:hover {
+    box-shadow: 0 12px 38px rgba(0, 0, 0, 0.09);
+}
+
+/* ======================================
+   CARD HEADER
+====================================== */
+
+.reservation-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    margin-bottom: 28px;
+}
+
+.reservation-label {
+    display: block;
+    color: #f47721;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.reservation-card-header h2 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    color: #21150d;
+    margin: 12px 0 0;
+}
+
+/* ======================================
+   STATUS
+====================================== */
+
+.reservation-status {
+    display: inline-block;
+
+    background: #fff2e5;
+    color: #e96d0a;
+
+    padding: 9px 18px;
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ======================================
+   BOOKING REFERENCE
+====================================== */
+
+.reservation-reference {
+    background: #fff8ef;
+    border: 1px dashed #e5b77d;
+    border-radius: 12px;
+
+    padding: 22px 25px;
+    margin-bottom: 28px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.reservation-reference span {
+    color: #817365;
+    font-size: 14px;
+}
+
+.reservation-reference strong {
+    color: #d96908;
+    font-size: 15px;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+/* ======================================
+   INFORMATION GRID
+====================================== */
+
+.reservation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+
+    margin-bottom: 28px;
+}
+
+.reservation-info {
+    background: #fcfaf7;
+    border: 1px solid #f0e9e0;
+    border-radius: 13px;
+
+    padding: 23px;
+    min-width: 0;
+
+    transition: 0.25s ease;
+}
+
+.reservation-info:hover {
+    border-color: #f47721;
+    transform: translateY(-3px);
+}
+
+.reservation-info span {
+    display: block;
+    color: #8b7c6c;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 11px;
+}
+
+.reservation-info strong {
+    display: block;
+    color: #302116;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* ======================================
+   SPECIAL NOTES
+====================================== */
+
+.reservation-notes {
+    background: #fcfaf7;
+    border: 1px solid #f0e9e0;
+    border-radius: 12px;
+
+    padding: 24px;
+    margin-bottom: 28px;
+}
+
+.reservation-notes span {
+    display: block;
+    color: #8b7c6c;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.reservation-notes p {
+    margin: 0;
+    color: #51473e;
+    font-size: 14px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* ======================================
+   CARD FOOTER
+====================================== */
+
+.reservation-footer {
+    background: #f8f4ee;
+
+    margin: 0 -40px -40px;
+    padding: 20px 40px;
+
+    border-radius: 0 0 18px 18px;
+
+    color: #817365;
+    font-size: 13px;
+}
+
+/* ======================================
+   EMPTY RESERVATION
+====================================== */
+
+.reservation-empty {
+    max-width: 850px;
+    margin: 0 auto;
+
+    padding: 55px 35px;
+
+    background: #ffffff;
+    border: 1px solid #eee8e0;
+    border-radius: 18px;
+
+    text-align: center;
+
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.reservation-empty h2 {
+    font-family: Georgia, serif;
+    color: #28170d;
+    margin-bottom: 15px;
+}
+
+.reservation-empty p {
+    color: #817365;
+    line-height: 1.8;
+}
+
+.reservation-empty a {
+    display: inline-block;
+
+    background: #f4770b;
+    color: #ffffff;
+    text-decoration: none;
+
+    padding: 14px 28px;
+    border-radius: 30px;
+
+    margin-top: 18px;
+    font-weight: 700;
+
+    transition: 0.3s ease;
+}
+
+.reservation-empty a:hover {
+    background: #28170d;
+    transform: translateY(-2px);
+}
+
+/* ======================================
+   TABLET RESPONSIVE
+====================================== */
+
+@media (max-width: 768px) {
+
+    .reservation-heading {
+        padding: 42px 25px;
+        margin-bottom: 45px;
+    }
+
+    .reservation-page {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .reservation-card {
+        max-width: 100%;
+        padding: 25px;
+    }
+
+    .reservation-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .reservation-info {
+        padding: 20px;
+    }
+
+    .reservation-footer {
+        margin: 0 -25px -25px;
+        padding: 18px 25px;
+    }
+}
+
+/* ======================================
+   MOBILE RESPONSIVE
+====================================== */
+
+@media (max-width: 480px) {
+
+    .reservation-heading h1 {
+        font-size: 36px;
+    }
+
+    .reservation-heading h1 span {
+        font-size: 0.68em;
+    }
+
+    .reservation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reservation-reference {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .reservation-card {
+        padding: 20px;
+    }
+
+    .reservation-card-header h2 {
+        font-size: 24px;
+    }
+
+    .reservation-footer {
+        margin: 0 -20px -20px;
+        padding: 18px 20px;
+    }
+
+    .reservation-empty {
+        padding: 35px 20px;
+    }
+}
+
+/* ======================================
+   FIX: DATE, TIME & TABLE DETAILS
+====================================== */
+
+.reservation-grid .detail-card {
+    display: block;
+    background: #fcfaf7;
+    border: 1px solid #f0e9e0;
+    border-radius: 13px;
+    padding: 23px;
+    min-width: 0;
+    visibility: visible;
+    opacity: 1;
+}
+
+.reservation-grid .detail-card span {
+    display: block;
+    color: #8b7c6c;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 11px;
+}
+
+.reservation-grid .detail-card strong {
+    display: block;
+    color: #302116 !important;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.7;
+    visibility: visible !important;
+    opacity: 1 !important;
+    overflow-wrap: anywhere;
+}
+
+.reservation-grid .detail-card:hover {
+    border-color: #f47721;
+    transform: translateY(-3px);
+    transition: 0.25s ease;
+}

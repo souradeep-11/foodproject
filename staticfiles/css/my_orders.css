@@ -1,0 +1,267 @@
+
+/* =========================================
+   FOODIE MY ORDERS - FINAL THEME
+========================================= */
+
+.my-orders.container {
+    max-width: 1200px !important;
+    margin: 45px auto 70px !important;
+    padding: 0 25px !important;
+}
+
+/* =========================================
+   HERO HEADER
+========================================= */
+
+section.my-orders.container .orders-heading {
+    background: linear-gradient(135deg, #1e1007, #392013) !important;
+    padding: 48px 50px !important;
+    border-radius: 18px !important;
+    margin-bottom: 35px !important;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #d5ad60 !important;
+    box-shadow: 0 8px 25px rgba(30,16,7,0.12);
+}
+
+section.my-orders.container .orders-heading::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    top: -100px;
+    right: -50px;
+    background: rgba(244,119,33,0.15);
+    border-radius: 50%;
+    filter: blur(35px);
+    pointer-events: none;
+}
+
+.my-orders .orders-heading-content {
+    position: relative;
+    z-index: 2;
+}
+
+section.my-orders.container .orders-eyebrow {
+    display: block;
+    color: #f47721 !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+section.my-orders.container .orders-heading h1 {
+    color: #fff !important;
+    font-size: 38px !important;
+    font-weight: 800;
+    margin: 0 0 12px !important;
+}
+
+section.my-orders.container .orders-heading p {
+    color: #e0d2c4 !important;
+    margin: 0 !important;
+    font-size: 15px;
+}
+
+/* =========================================
+   ORDER CARD
+========================================= */
+
+section.my-orders.container .order-card {
+    background: #fff !important;
+    border: 1px solid #eadbc8 !important;
+    border-radius: 18px !important;
+    padding: 30px !important;
+    margin-bottom: 28px !important;
+    box-shadow: 0 8px 25px rgba(30,16,7,0.07) !important;
+    transition: 0.3s ease;
+}
+
+section.my-orders.container .order-card:hover {
+    border-color: #d5ad60 !important;
+    box-shadow: 0 12px 30px rgba(30,16,7,0.12) !important;
+}
+
+/* STATUS */
+
+section.my-orders.container .order-status {
+    background: #fff2df !important;
+    color: #b66b00 !important;
+    border: 1px solid #f2dfbd;
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+}
+
+/* ORDER HEADER */
+
+section.my-orders.container .order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+section.my-orders.container .order-date {
+    color: #897665 !important;
+}
+
+/* DIVIDERS */
+
+section.my-orders.container .order-card hr {
+    border: 0 !important;
+    border-top: 1px solid #eee3d6 !important;
+    margin: 25px 0 !important;
+}
+
+/* ITEMS */
+
+section.my-orders.container .order-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+section.my-orders.container .order-item-image {
+    width: 135px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 14px;
+    border: 1px solid #eee0cf;
+}
+
+section.my-orders.container .order-item-details h3 {
+    color: #2b1b10 !important;
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+section.my-orders.container .order-item-details p {
+    color: #76665a !important;
+    margin: 8px 0;
+}
+
+section.my-orders.container .order-item-details strong {
+    color: #332116;
+}
+
+/* DETAILS */
+
+section.my-orders.container .order-details-section h3 {
+    color: #2b1b10 !important;
+    margin-bottom: 18px;
+}
+
+section.my-orders.container .details-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px 25px;
+}
+
+section.my-orders.container .details-grid p {
+    color: #76665a !important;
+    overflow-wrap: anywhere;
+}
+
+section.my-orders.container .details-grid strong {
+    color: #2b1b10 !important;
+}
+
+section.my-orders.container .address-detail {
+    grid-column: 1 / -1;
+}
+
+/* TOTAL */
+
+section.my-orders.container .order-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    color: #2b1b10;
+}
+
+section.my-orders.container .order-total strong {
+    color: #f47721 !important;
+    font-size: 25px;
+}
+
+/* DELETE BUTTON */
+
+section.my-orders.container .delete-order-btn {
+    background: #fff !important;
+    color: #a83220 !important;
+    border: 1px solid #a83220 !important;
+    padding: 11px 20px;
+    border-radius: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 18px;
+}
+
+section.my-orders.container .delete-order-btn:hover {
+    background: #a83220 !important;
+    color: #fff !important;
+}
+
+/* EMPTY ORDERS */
+
+section.my-orders.container .empty-orders {
+    text-align: center;
+    padding: 55px;
+    background: #fffaf4 !important;
+    border: 1px solid #eadbc8;
+    border-radius: 18px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px) {
+    .my-orders.container {
+        padding: 0 16px !important;
+    }
+
+    section.my-orders.container .orders-heading {
+        padding: 35px 25px !important;
+    }
+
+    section.my-orders.container .orders-heading h1 {
+        font-size: 30px !important;
+    }
+
+    section.my-orders.container .order-card {
+        padding: 20px !important;
+    }
+
+    section.my-orders.container .order-item-image {
+        width: 100px;
+        height: 100px;
+    }
+
+    section.my-orders.container .order-item {
+        gap: 15px;
+    }
+}
+
+@media(max-width:480px) {
+    section.my-orders.container .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section.my-orders.container .address-detail {
+        grid-column: auto;
+    }
+
+    section.my-orders.container .order-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    section.my-orders.container .orders-heading h1 {
+        font-size: 27px !important;
+    }
+}

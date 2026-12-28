@@ -1,0 +1,605 @@
+
+/* =========================================
+   FOODIE - LOGIN & REGISTRATION
+   Premium Split Screen Design
+   Cream | Chocolate Brown | Gold
+========================================= */
+
+.auth-page,
+.auth-page * {
+    box-sizing: border-box;
+}
+
+.auth-page {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    background: #faf6ee;
+    overflow: hidden;
+}
+
+/* =========================================
+   LEFT FOOD IMAGE
+========================================= */
+
+.auth-visual {
+    width: 45%;
+    min-height: 100vh;
+    position: relative;
+
+    /* Replace with your own decorative menu image */
+    background-image: url("../images/auth_menu.png");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    padding: 65px 55px;
+}
+
+.auth-visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(30, 13, 5, 0.94),
+        rgba(30, 13, 5, 0.35),
+        rgba(30, 13, 5, 0.08)
+    );
+}
+
+.visual-content {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    max-width: 460px;
+}
+
+.visual-label {
+    color: #e9bd70;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.visual-content h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(38px, 4vw, 57px);
+    line-height: 1.15;
+    margin: 22px 0;
+    color: #fff8e9;
+}
+
+.visual-line {
+    width: 65px;
+    height: 3px;
+    background: #d5ad60;
+    margin-bottom: 20px;
+}
+
+.visual-content p {
+    color: #eee0ce;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 360px;
+}
+
+.visual-tagline {
+    display: block;
+    margin-top: 35px;
+    color: #e5bd75;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =========================================
+   RIGHT FORM PANEL
+========================================= */
+
+.auth-form-panel {
+    width: 55%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 65px;
+    background:
+        radial-gradient(
+            circle at top right,
+            #eee2cb 0,
+            transparent 35%
+        ),
+        #faf6ee;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 460px;
+    margin: auto;
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.auth-logo {
+    display: block;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.auth-logo img {
+    width: 175px;
+    height: 75px;
+    object-fit: contain;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.auth-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-eyebrow {
+    color: #b68a43;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.auth-heading h2 {
+    color: #321a0d;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.auth-heading h2 span {
+    color: #c18a35;
+}
+
+.auth-heading p {
+    color: #887565;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.auth-form {
+    width: 100%;
+}
+
+.auth-form label {
+    display: block;
+    color: #4b3020;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 17px;
+}
+
+.auth-form input,
+.auth-form select,
+.auth-form textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 14px;
+    margin-top: 8px;
+
+    border: 1px solid #dfd1bd;
+    border-radius: 8px;
+
+    background: #fffdf9;
+    color: #321a0d;
+
+    font-size: 14px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.auth-form input:focus,
+.auth-form select:focus,
+.auth-form textarea:focus {
+    border-color: #c18a35;
+    box-shadow: 0 0 0 3px rgba(193, 138, 53, 0.13);
+    background: #fff;
+}
+
+.auth-form input::placeholder {
+    color: #ad9d8d;
+}
+
+/* =========================================
+   PASSWORD
+========================================= */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 48px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 58%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 5px;
+    z-index: 2;
+}
+
+.toggle-password:hover {
+    opacity: 0.7;
+}
+
+/* =========================================
+   FORGOT PASSWORD
+========================================= */
+
+.forgot-password {
+    text-align: right;
+    margin: -5px 0 22px;
+}
+
+.forgot-password a {
+    color: #ae7828;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.forgot-password a:hover {
+    color: #6e4217;
+    text-decoration: underline;
+}
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.auth-submit {
+    width: 100%;
+    min-height: 49px;
+    border: none;
+    border-radius: 8px;
+
+    background: #42200e;
+    color: #f8e6bd;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.auth-submit span {
+    float: right;
+    font-size: 19px;
+    margin-right: 12px;
+    margin-top: -4px;
+}
+
+.auth-submit:hover {
+    background: #bd8737;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(66, 32, 14, 0.18);
+}
+
+/* =========================================
+   ACCOUNT LINKS
+========================================= */
+
+.auth-switch {
+    text-align: center;
+    color: #806d5c;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+.auth-switch a {
+    color: #ad782b;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+.auth-bottom-text {
+    text-align: center;
+    margin-top: 35px;
+    color: #b39a79;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   ERRORS AND MESSAGES
+========================================= */
+
+.auth-form .field-error {
+    display: block;
+    color: #bd382e;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.auth-form .helptext {
+    display: block;
+    color: #8b7865;
+    font-size: 11px;
+}
+
+.auth-page .message {
+    padding: 11px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.auth-page .message.error {
+    background: #fce8e5;
+    color: #a62d23;
+}
+
+.auth-page .message.success {
+    background: #e8f4e9;
+    color: #276536;
+}
+
+/* =========================================
+   REGISTRATION FORM SCROLL
+========================================= */
+
+.register-container {
+    max-width: 470px;
+}
+
+.register-container .auth-logo {
+    margin-bottom: 15px;
+}
+
+.register-container .auth-heading {
+    margin-bottom: 20px;
+}
+
+.register-container .auth-form label {
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .auth-visual {
+        width: 40%;
+        padding: 35px 25px;
+    }
+
+    .auth-form-panel {
+        width: 60%;
+        padding: 35px 30px;
+    }
+
+    .visual-content h1 {
+        font-size: 38px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .auth-page {
+        display: block;
+    }
+
+    .auth-visual {
+        width: 100%;
+        min-height: 230px;
+        height: 230px;
+        padding: 25px;
+    }
+
+    .visual-content h1 {
+        font-size: 30px;
+        margin: 10px 0;
+    }
+
+    .visual-content p {
+        font-size: 12px;
+        margin: 5px 0;
+    }
+
+    .visual-tagline {
+        margin-top: 12px;
+    }
+
+    .auth-form-panel {
+        width: 100%;
+        min-height: auto;
+        padding: 35px 20px;
+    }
+
+    .auth-form-container {
+        max-width: 480px;
+    }
+
+    .auth-heading h2 {
+        font-size: 27px;
+    }
+
+}
+
+
+
+/* =====================================
+   FOODIE REGISTRATION FORM - FINAL LAYOUT
+===================================== */
+
+.register-container {
+    width: 100%;
+    max-width: 570px;
+    margin: auto;
+}
+
+.register-container h2 {
+    text-align: center;
+    margin: 8px 0;
+    font-size: 29px;
+}
+
+.register-container .site-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+    row-gap: 9px;
+    align-items: start;
+}
+
+/* Each form field */
+
+.register-container .site-form label {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #49301f;
+}
+
+/* Input boxes */
+
+.register-container .site-form input {
+    width: 100%;
+    height: 39px;
+    margin-top: 5px;
+    padding: 8px 12px;
+    border: 1px solid #ded5c5;
+    border-radius: 8px;
+    background: #fff;
+    box-sizing: border-box;
+    font-size: 13px;
+}
+
+/* Password fields */
+
+.register-container .password-wrapper {
+    position: relative;
+    width: 100%;
+    margin-top: 5px;
+}
+
+.register-container .password-wrapper input {
+    margin-top: 0;
+    padding-right: 42px;
+}
+
+.register-container .toggle-password {
+    right: 10px;
+}
+
+/* Help text and validation */
+
+.register-container .site-form label small {
+    display: block;
+    margin-top: 3px;
+    font-size: 10px;
+    line-height: 1.4;
+    font-weight: 400;
+    color: #766b5e;
+}
+
+.register-container .field-error {
+    color: #c0392b !important;
+}
+
+/* Password confirmation gets full row */
+
+.register-container .site-form label:last-of-type {
+    grid-column: 1 / -1;
+}
+
+.register-container .site-form label:last-of-type input,
+.register-container .site-form label:last-of-type .password-wrapper {
+    max-width: 100%;
+}
+
+/* Create account button */
+
+.register-container .site-form button[type="submit"] {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 43px;
+    margin-top: 5px;
+    border-radius: 8px;
+}
+
+/* Login link */
+
+.register-container .muted {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 13px;
+}
+
+/* Form panel */
+
+.auth-form-panel {
+    padding: 12px 35px;
+    overflow-y: auto;
+}
+
+/* Smaller screens */
+
+@media (max-width: 650px) {
+    .register-container .site-form {
+        grid-template-columns: 1fr;
+    }
+
+    .register-container .site-form label:last-of-type {
+        grid-column: auto;
+    }
+}
+
+/* Foodie Circular Logo */
+.auth-form-container .auth-logo {
+    width: 100px !important;
+    height: 100px !important;
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 20px;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    border: 2px solid #d5ad60;
+}
+
+.auth-form-container .auth-logo img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    display: block;
+}

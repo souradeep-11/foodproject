@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Your Cart | Foodie{% endblock %}
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <span class="eyebrow">ALMOST THERE</span>
+    <h1>Your <span>Cart</span></h1>
+    <p>Review your delicious selection.</p>
+  </div>
+</section>
+<section class="container page-content">
+  {% if rows %}
+  <div class="table-wrap">
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Dish</th>
+          <th>Price</th>
+          <th>Quantity</th>
+          <th>Total</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+  {% for row in rows %}
+  <tr>
+    <td>{{ row.item.name }}</td>
+    <td>₹{{ row.item.price }}</td>
+    <td>
+      <div class="qty-actions">
+        <form method="post" action="{% url 'update_cart' row.item.id %}">
+          {% csrf_token %}
+          <button name="action" value="minus">−</button>
+        </form>
+        <b>{{ row.quantity }}</b>
+        <form method="post" action="{% url 'update_cart' row.item.id %}">
+          {% csrf_token %}
+          <button name="action" value="plus">+</button>
+        </form>
+      </div>
+    </td>
+    <td>₹{{ row.line_total }}</td>
+    <td>
+      <form method="post" action="{% url 'update_cart' row.item.id %}">
+        {% csrf_token %}
+        <button class="remove-button" name="action" value="remove">Remove</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+  <div class="cart-summary">
+    <h2>Total: ₹{{ total }}</h2>
+    <a class="button" href="{% url 'checkout' %}">Proceed to checkout</a>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <h2>Your cart is empty</h2>
+    <p>Add something tasty from our menu.</p>
+    <a class="button" href="{% url 'menu' %}">Explore menu</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
+

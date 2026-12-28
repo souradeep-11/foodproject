@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}About Foodie{% endblock %}
+{% block content %}
+<section class="page-banner">
+    <div class="container">
+        <span class="eyebrow">OUR STORY</span>
+        <h1>About <span>Foodie</span></h1>
+        <p>A modern restaurant where taste meets comfort.</p>
+    </div>
+</section>
+<section class="container page-content split-section">
+    <div class="restaurant-photo">
+     </div>
+    <div>
+        <h2>Cooked fresh, served warm.</h2>
+        <p>At Foodie, we believe every meal should feel special. Our menu brings together comforting favourites and exciting flavours, prepared with care and served with a smile.</p>
+        <p>Come with friends, bring your family or enjoy a quiet meal. There is always a seat waiting for you.</p>
+        <a class="button" href="{% url 'reservation' %}">Book a table</a>
+    </div>
+</section>
+<section class="feature-band">
+    <div class="container feature-grid">
+        <div><span>🌿</span>
+            <h3>Quality ingredients</h3>
+            <p>Freshness in every bite.</p>
+        </div>
+        <div><span>👨‍🍳</span><h3>Passionate cooking</h3>
+            <p>Prepared with attention and care.</p>
+        </div>
+        <div><span>😊</span>
+            <h3>Happy guests</h3>
+            <p>Your experience matters to us.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

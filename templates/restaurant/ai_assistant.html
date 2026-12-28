@@ -1,0 +1,50 @@
+
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/ai_assistant.css' %}">
+
+<div id="foodie-ai-widget" data-endpoint="{% url 'foodie_ai_assistant' %}">
+
+    <button id="foodie-ai-toggle" type="button">
+        🍽️ Ask Foodie AI
+    </button>
+
+    <div id="foodie-ai-chat" class="foodie-ai-hidden">
+
+        <div class="foodie-ai-header">
+            <div>
+                <h3>Foodie AI Assistant</h3>
+                <small>Your personal food guide</small>
+            </div>
+
+            <button id="foodie-ai-close" type="button">×</button>
+        </div>
+
+        <div id="foodie-ai-messages">
+            <div class="foodie-ai-bot-message">
+                Hello! Welcome to Foodie! 👋
+                <br><br>
+                What would you like to eat today?
+            </div>
+        </div>
+
+        <form id="foodie-ai-form">
+            {% csrf_token %}
+
+            <input
+                type="text"
+                id="foodie-ai-input"
+                placeholder="Ask about our menu..."
+                maxlength="500"
+                required
+            >
+
+            <button type="submit" id="foodie-ai-send">
+                Send
+            </button>
+        </form>
+
+    </div>
+</div>
+
+<script src="{% static 'restaurant/ai_assistant.js' %}" defer></script>

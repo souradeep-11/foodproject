@@ -1,0 +1,129 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Reservations | Foodie{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/my_reservations.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="reservation-page">
+
+    <!-- HERO HEADER -->
+    <div class="reservation-heading">
+        <span>YOUR EXPERIENCE</span>
+        <h1>My <span>Reservations</span></h1>
+        <p>Every great meal begins with a beautiful moment.</p>
+    </div>
+
+    {% for reservation in reservations %}
+
+    <div class="reservation-card">
+
+        <!-- CARD HEADER -->
+        <div class="reservation-card-header">
+            <div>
+                <span class="reservation-label">BOOKING DETAILS</span>
+                <h2>Your Table Awaits</h2>
+            </div>
+
+            <span class="reservation-status">
+                {{ reservation.get_status_display }}
+            </span>
+        </div>
+
+        <!-- BOOKING REFERENCE -->
+        <div class="reservation-reference">
+            <span>Booking Reference</span>
+            <strong>{{ reservation.reference }}</strong>
+        </div>
+
+        <!-- RESERVATION DETAILS -->
+        <div class="reservation-grid">
+
+            <!-- BOOKING DATE -->
+            <div class="detail-card">
+                <span>Booking Date</span>
+                <strong class="reservation-value">
+                    {{ reservation.date|date:"d M Y" }}
+                </strong>
+            </div>
+
+            <!-- BOOKING TIME -->
+            <div class="detail-card">
+                <span>Booking Time</span>
+                <strong class="reservation-value">
+                    {{ reservation.time|time:"h:i A" }}
+                </strong>
+            </div>
+
+            <!-- GUESTS -->
+            <div class="reservation-info">
+                <span>Guests</span>
+                <strong>{{ reservation.get_guests_display }}</strong>
+            </div>
+
+            <!-- ASSIGNED TABLE -->
+            <div class="detail-card">
+                <span>Assigned Table</span>
+                <strong class="reservation-value">
+                    {% if reservation.table %}
+                        {{ reservation.table.name }}
+                    {% else %}
+                        Not assigned yet
+                    {% endif %}
+                </strong>
+            </div>
+
+            <!-- OCCASION -->
+            <div class="reservation-info">
+                <span>Occasion</span>
+                <strong>{{ reservation.get_occasion_display }}</strong>
+            </div>
+
+            <!-- REQUESTED SERVICES -->
+            <div class="reservation-info">
+                <span>Requested Services</span>
+                <strong>
+                    {% if reservation.services %}
+                        {{ reservation.services|join:", " }}
+                    {% else %}
+                        None
+                    {% endif %}
+                </strong>
+            </div>
+
+        </div>
+
+        <!-- SPECIAL NOTES -->
+        <div class="reservation-notes">
+            <span>Special Notes</span>
+            <p>{{ reservation.notes|default:"No special notes" }}</p>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="reservation-footer">
+            <span>
+                Created {{ reservation.created_at|date:"d M Y, h:i A" }}
+            </span>
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <!-- EMPTY STATE -->
+    <div class="reservation-empty">
+        <h2>No Reservations Yet</h2>
+        <p>Your next memorable dining experience is waiting.</p>
+        <a href="{% url 'reservation' %}">Book a Table</a>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

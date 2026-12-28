@@ -1,0 +1,285 @@
+
+/* =========================================
+   FOODIE PREMIUM ADMIN THEME
+   Navy + Cream + Orange + Gold
+========================================= */
+
+/* Main background */
+body,
+.content-wrapper {
+    background-color: #F5F0E8 !important;
+}
+
+/* =========================================
+   TOP NAVBAR
+========================================= */
+
+.main-header {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #E8E2D9 !important;
+}
+
+.main-header .nav-link,
+.main-header .navbar-nav a {
+    color: #202B3C !important;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.main-sidebar,
+.sidebar-dark-primary {
+    background-color: #182538 !important;
+}
+
+/* Brand section */
+.brand-link {
+    background-color: #111B2B !important;
+    border-bottom: 1px solid #344256 !important;
+}
+
+.brand-link .brand-text {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+/* Sidebar logo */
+.brand-link .brand-image {
+    width: 40px !important;
+    height: 40px !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    border: 2px solid #D5AD60 !important;
+}
+
+/* Sidebar links */
+.sidebar .nav-link,
+.nav-sidebar .nav-link {
+    color: #D8E0EA !important;
+    margin: 4px 8px;
+    border-radius: 8px !important;
+}
+
+/* Sidebar hover */
+.sidebar .nav-link:hover,
+.nav-sidebar .nav-link:hover {
+    background-color: #34465E !important;
+    color: #FFFFFF !important;
+}
+
+/* Active menu */
+.sidebar .nav-link.active,
+.nav-sidebar .nav-link.active {
+    background-color: #E88B38 !important;
+    color: #FFFFFF !important;
+}
+
+/* Sidebar headings */
+.nav-header {
+    color: #F2B66D !important;
+}
+
+/* =========================================
+   ADMIN LOGIN PAGE
+========================================= */
+
+/* Login background */
+.login-page {
+    background-color: #EDF0F1 !important;
+}
+
+/* Login logo container */
+.login-logo {
+    text-align: center !important;
+    margin-bottom: 15px !important;
+}
+
+/* Login logo image - SINGLE CIRCULAR LOGO */
+.login-logo img {
+    width: 85px !important;
+    height: 85px !important;
+    max-width: 85px !important;
+    max-height: 85px !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    border: 3px solid #D5AD60 !important;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+/* Login logo link */
+.login-logo a {
+    display: inline-block !important;
+}
+
+/* Login form */
+.login-box .card {
+    background: #FFFFFF !important;
+    border-radius: 12px !important;
+    border: 1px solid #E8E2D9 !important;
+    box-shadow: 0 5px 20px rgba(24, 37, 56, 0.08) !important;
+}
+
+/* Login heading */
+.login-box .login-logo,
+.login-box .login-logo a {
+    color: #202B3C !important;
+}
+
+/* Login button */
+.login-box .btn-primary {
+    background-color: #E88B38 !important;
+    border-color: #E88B38 !important;
+    color: #FFFFFF !important;
+}
+
+.login-box .btn-primary:hover {
+    background-color: #CF7428 !important;
+    border-color: #CF7428 !important;
+}
+
+/* =========================================
+   DASHBOARD HEADINGS
+========================================= */
+
+.content-header h1,
+.content h1 {
+    color: #182538 !important;
+    font-weight: 700 !important;
+}
+
+/* Dashboard spacing */
+.content {
+    padding-top: 10px !important;
+}
+
+/* =========================================
+   CARDS AND PANELS
+========================================= */
+
+.card {
+    background-color: #FFFFFF !important;
+    border-radius: 14px !important;
+    border: 1px solid #E6DED3 !important;
+    box-shadow: 0 4px 15px rgba(24, 37, 56, 0.08) !important;
+}
+
+.card-header {
+    background-color: #FFFDFC !important;
+    color: #182538 !important;
+    border-bottom: 1px solid #E8E2D9 !important;
+}
+
+.card-title {
+    color: #182538 !important;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.table thead th {
+    background-color: #182538 !important;
+    color: #FFFFFF !important;
+}
+
+.content-wrapper a {
+    color: #29966D;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.btn-primary {
+    background-color: #E88B38 !important;
+    border-color: #E88B38 !important;
+    color: #FFFFFF !important;
+}
+
+.btn-primary:hover {
+    background-color: #CF7428 !important;
+    border-color: #CF7428 !important;
+}
+
+.btn-success {
+    background-color: #29966D !important;
+    border-color: #29966D !important;
+    color: #FFFFFF !important;
+}
+
+.btn-info {
+    background-color: #428FCB !important;
+    border-color: #428FCB !important;
+    color: #FFFFFF !important;
+}
+
+/* =========================================
+   INPUTS AND SEARCH BOXES
+========================================= */
+
+.form-control {
+    border-radius: 7px !important;
+    border-color: #DDD6CC !important;
+}
+
+.form-control:focus {
+    border-color: #E88B38 !important;
+    box-shadow: 0 0 0 0.15rem rgba(232, 139, 56, 0.2) !important;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.breadcrumb {
+    background: transparent !important;
+}
+
+/* =========================================
+   RECENT ACTIONS
+========================================= */
+
+.timeline-item,
+.activity-item {
+    border-radius: 10px !important;
+}
+
+/* =========================================
+   SMOOTH TRANSITIONS
+========================================= */
+
+.sidebar .nav-link,
+.btn {
+    transition: all 0.2s ease-in-out !important;
+}
+
+
+
+/* =================================
+   FIX DUPLICATE FOODIE LOGIN LOGO
+================================= */
+
+/* Hide every login logo after the first */
+.login-logo img:not(:first-of-type) {
+    display: none !important;
+}
+
+/* Style the remaining logo */
+.login-logo img:first-of-type {
+    width: 85px !important;
+    height: 85px !important;
+    max-width: 85px !important;
+    max-height: 85px !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+    border: 3px solid #D5AD60 !important;
+    display: block !important;
+    margin: 0 auto !important;
+}
+
+/* Center the logo */
+.login-logo {
+    text-align: center !important;
+}

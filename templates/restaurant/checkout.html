@@ -1,0 +1,405 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Checkout | Foodie{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="page-banner">
+    <div class="container">
+        <span class="eyebrow">FINAL STEP</span>
+        <h1>Order <span>Checkout</span></h1>
+        <p>Enter your details and choose your payment method.</p>
+    </div>
+</section>
+
+<section class="container page-content two-column">
+
+    <div class="form-card">
+
+        <h2>Delivery details</h2>
+
+        {% if payment_error %}
+            <p class="message error">{{ payment_error }}</p>
+        {% endif %}
+
+        <form method="POST" class="site-form" id="checkout-form">
+            {% csrf_token %}
+
+            <!-- Checkout attempt token -->
+            <input type="hidden"
+                   name="checkout_token"
+                   value="{{ checkout_token }}">
+
+            {{ form.non_field_errors }}
+
+            <label>
+                Full name
+                {{ form.customer_name }}
+                {{ form.customer_name.errors }}
+            </label>
+
+            <label>
+                Phone number
+                {{ form.phone }}
+                {{ form.phone.errors }}
+            </label>
+
+            <label>
+                Email address
+                {{ form.email }}
+                {{ form.email.errors }}
+            </label>
+
+            <label>
+                Area name
+                {{ form.area }}
+                {{ form.area.errors }}
+            </label>
+
+            <label>
+                Location
+                {{ form.location }}
+                {{ form.location.errors }}
+            </label>
+
+            <label>
+                Delivery address
+                {{ form.address }}
+                {{ form.address.errors }}
+            </label>
+
+            <!-- PAYMENT METHOD -->
+            <div class="payment-method">
+                <h3>Select Payment Method</h3>
+
+                <label class="payment-option">
+                    <span class="payment-info">
+                        <strong>Online Payment</strong>
+                        <small>Pay securely using Razorpay</small>
+                    </span>
+
+                    <input type="radio"
+                           name="payment_method"
+                           value="online"
+                           {% if payment_method == "online" %}checked{% endif %}
+                           required>
+                </label>
+
+                <label class="payment-option">
+                    <span class="payment-info">
+                        <strong>Cash on Delivery</strong>
+                        <small>Pay when your order arrives</small>
+                    </span>
+
+                    <input type="radio"
+                           name="payment_method"
+                           value="cod"
+                           {% if payment_method == "cod" %}checked{% endif %}
+                           required>
+                </label>
+            </div>
+
+            <button type="submit"
+                    class="button"
+                    id="checkout-button">
+                Continue
+            </button>
+
+        </form>
+    </div>
+
+    <aside class="info-card checkout-summary">
+
+        <h3>Your order</h3>
+
+        {% for item, quantity in cart_items %}
+        <p>
+            {{ item.name }} × {{ quantity }}
+
+            <b class="float-right">
+                ₹{{ item.price|floatformat:2 }}
+            </b>
+        </p>
+        {% endfor %}
+
+        <hr>
+
+        <h2>Total: ₹{{ total }}</h2>
+
+        <p>
+            Payment method:
+            <strong id="selected-payment">
+                {% if payment_method == "online" %}
+                    Online Payment
+                {% elif payment_method == "cod" %}
+                    Cash on Delivery
+                {% else %}
+                    Not selected
+                {% endif %}
+            </strong>
+        </p>
+
+    </aside>
+
+</section>
+
+{{ area_locations|json_script:"area-location-data" }}
+
+{% if payment_data %}
+    {{ payment_data|json_script:"razorpay-payment-data" }}
+{% endif %}
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("checkout-form");
+    const checkoutButton = document.getElementById("checkout-button");
+
+    const areaSelect = document.getElementById("id_area");
+    const locationSelect = document.getElementById("id_location");
+
+    const paymentOptions = document.querySelectorAll(
+        'input[name="payment_method"]'
+    );
+
+    const selectedPayment = document.getElementById(
+        "selected-payment"
+    );
+
+    let submitting = false;
+
+    // PAYMENT METHOD DISPLAY
+
+    function updatePaymentMethod() {
+
+        const selected = document.querySelector(
+            'input[name="payment_method"]:checked'
+        );
+
+        if (!selected) {
+            selectedPayment.textContent = "Not selected";
+            checkoutButton.textContent = "Continue";
+            return;
+        }
+
+        if (selected.value === "online") {
+            selectedPayment.textContent = "Online Payment";
+            checkoutButton.textContent =
+                "Continue to Payment · ₹{{ total }}";
+        }
+
+        if (selected.value === "cod") {
+            selectedPayment.textContent = "Cash on Delivery";
+            checkoutButton.textContent =
+                "Place Order · ₹{{ total }}";
+        }
+    }
+
+    paymentOptions.forEach(function (radio) {
+        radio.addEventListener("change", updatePaymentMethod);
+    });
+
+    updatePaymentMethod();
+
+
+    // AREA AND LOCATION
+
+    const areaDataElement = document.getElementById(
+        "area-location-data"
+    );
+
+    const areaLocations = JSON.parse(
+        areaDataElement.textContent
+    );
+
+    function updateLocations() {
+
+        const selectedArea = areaSelect.value;
+        const previousLocation = locationSelect.value;
+
+        locationSelect.innerHTML = "";
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = "Select Location";
+
+        locationSelect.appendChild(defaultOption);
+
+        const locations = areaLocations[selectedArea] || [];
+
+        locations.forEach(function (location) {
+
+            const option = document.createElement("option");
+
+            option.value = location.id;
+            option.textContent = location.name;
+
+            if (String(location.id) === String(previousLocation)) {
+                option.selected = true;
+            }
+
+            locationSelect.appendChild(option);
+        });
+    }
+
+    areaSelect.addEventListener("change", updateLocations);
+    updateLocations();
+
+
+    // PREVENT ACCIDENTAL DOUBLE SUBMISSION
+
+    form.addEventListener("submit", function (event) {
+
+        if (submitting) {
+            event.preventDefault();
+            return;
+        }
+
+        const selected = document.querySelector(
+            'input[name="payment_method"]:checked'
+        );
+
+        if (!selected) {
+            return;
+        }
+
+        submitting = true;
+        checkoutButton.disabled = true;
+        checkoutButton.textContent = "Processing...";
+    });
+
+
+    // RAZORPAY
+
+    const paymentDataElement = document.getElementById(
+        "razorpay-payment-data"
+    );
+
+    if (!paymentDataElement) {
+        return;
+    }
+
+    const paymentData = JSON.parse(
+        paymentDataElement.textContent
+    );
+
+    const csrfInput = document.querySelector(
+        '#checkout-form input[name="csrfmiddlewaretoken"]'
+    );
+
+    const options = {
+
+        key: paymentData.key,
+        amount: paymentData.amount,
+        currency: paymentData.currency,
+
+        name: "Foodie",
+        description: "Foodie Restaurant Order",
+
+        order_id: paymentData.razorpay_order_id,
+
+        prefill: {
+            name: paymentData.customer_name,
+            email: paymentData.email,
+            contact: paymentData.phone
+        },
+
+        theme: {
+            color: "#c87932"
+        },
+
+        handler: function (response) {
+
+            fetch("{% url 'verify_razorpay_payment' %}", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": csrfInput.value
+                },
+
+                body: JSON.stringify({
+
+                    razorpay_order_id:
+                        response.razorpay_order_id,
+
+                    razorpay_payment_id:
+                        response.razorpay_payment_id,
+
+                    razorpay_signature:
+                        response.razorpay_signature
+
+                })
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                if (data.success) {
+                    window.location.href = data.redirect_url;
+                } else {
+                    alert(data.message);
+                    checkoutButton.disabled = false;
+                    submitting = false;
+                }
+
+            })
+
+            .catch(function () {
+
+                alert(
+                    "We could not confirm payment. " +
+                    "Please check your order/payment status."
+                );
+
+                checkoutButton.disabled = false;
+                submitting = false;
+            });
+
+        },
+
+        modal: {
+            ondismiss: function () {
+
+                checkoutButton.disabled = false;
+                submitting = false;
+
+                alert(
+                    "Payment window closed. " +
+                    "Your order is not confirmed yet."
+                );
+            }
+        }
+
+    };
+
+    const razorpay = new Razorpay(options);
+
+    razorpay.on("payment.failed", function (response) {
+
+        checkoutButton.disabled = false;
+        submitting = false;
+
+        alert(
+            "Payment failed: " +
+            response.error.description
+        );
+    });
+
+    razorpay.open();
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Contact Foodie{% endblock %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/contact.css' %}">
+<section class="page-banner">
+  <div class="container">
+    <span class="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</span>
+    <h1>Say <span>Hello</span>
+    </h1>
+    <p>Questions, events or feedback? Send us a message.</p>
+  </div>
+</section>
+<section class="container page-content two-column">
+ 
+<div class="contact-form-card">
+
+    <h2>Send a message</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="contact-success">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+    {% csrf_token %}
+
+    <div class="contact-field">
+        <label>Your Name</label>
+        {{ form.name }}
+        {{ form.name.errors }}
+    </div>
+
+    <div class="contact-field">
+        <label>Email Address</label>
+        {{ form.email }}
+        {{ form.email.errors }}
+    </div>
+
+    <div class="contact-field">
+        <label>Phone Number</label>
+        {{ form.phone }}
+        {{ form.phone.errors }}
+    </div>
+
+    <div class="contact-field">
+        <label>Subject</label>
+        {{ form.subject }}
+        {{ form.subject.errors }}
+    </div>
+
+    <div class="contact-field">
+        <label>Your Message</label>
+        {{ form.message }}
+        {{ form.message.errors }}
+    </div>
+
+    <button type="submit" class="contact-submit">
+        Send Message →
+    </button>
+</form>
+</div>
+
+  <aside class="dark-info-card">
+    <h3>Find Foodie</h3>
+    <p>📍 Maniktala, Tamluk, 721636</p>
+    <p>📞 +91 8653018551/9083653981</p>
+    <p>✉️ foodie@gmail.com</p>
+    <hr><h3>Opening hours</h3>
+    <p>Monday – Thursday: 12 PM – 10 PM</p>
+    <p>Friday – Saturday: 12 PM – 11:30 PM</p>
+    <p>Sunday: 11 AM – 10 PM</p>
+  </aside>
+</section>
+{% endblock %}

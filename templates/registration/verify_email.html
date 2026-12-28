@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Verify Email | Foodie{% endblock %}
+
+{% block content %}
+
+<section class="container narrow page-content">
+    <div class="form-card">
+
+        <h2>Verify Your Email</h2>
+
+        <p>
+            Enter the 6-digit OTP sent to your email.
+            It is valid for 10 minutes.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="message {{ message.tags }}">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" class="site-form">
+            {% csrf_token %}
+
+            <label for="otp">
+                Enter OTP
+
+                <input
+                    type="text"
+                    name="otp"
+                    id="otp"
+                    maxlength="6"
+                    minlength="6"
+                    pattern="[0-9]{6}"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    required
+                >
+            </label>
+
+            <button type="submit" class="button">
+                Verify Email
+            </button>
+        </form>
+
+        <p class="muted">
+            Didn't receive the OTP?
+
+            <a href="{% url 'resend_otp' %}" class="text-link">
+                Resend OTP
+            </a>
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

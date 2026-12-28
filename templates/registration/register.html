@@ -1,0 +1,147 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Register | Foodie{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <!-- LEFT FOOD IMAGE PANEL -->
+    <div class="auth-visual">
+        <div class="auth-visual-overlay"></div>
+
+        <div class="visual-content">
+            <span class="visual-label">JOIN THE FOODIE FAMILY</span>
+            <h1>Delicious<br>Moments<br>Begin Here.</h1>
+            <div class="visual-line"></div>
+            <p>Create your account and explore
+               a world of delicious food.</p>
+            <span class="visual-tagline">EAT GOOD, FEELS GOOD</span>
+        </div>
+    </div>
+
+    <!-- RIGHT REGISTRATION PANEL -->
+    <div class="auth-form-panel">
+
+        <div class="auth-form-container register-container">
+
+            <a href="{% url 'home' %}" class="auth-logo">
+                <img src="{% static 'images/logo.jpeg' %}"
+                     alt="Foodie Logo">
+            </a>
+
+            <div class="auth-heading">
+                <span class="auth-eyebrow">BECOME A MEMBER</span>
+                <h2>Create Your <span>Account</span></h2>
+                <p>Join Foodie and enjoy every delicious moment.</p>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="message {{ message.tags }}">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="POST" class="site-form auth-form" novalidate>
+
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+
+                    <label for="{{ field.id_for_label }}">
+
+                        {{ field.label }}
+
+                        {% if field.field.widget.input_type == "password" %}
+
+                            <div class="password-wrapper">
+                                {{ field }}
+
+                                <button type="button"
+                                        class="toggle-password"
+                                        onclick="togglePassword('{{ field.id_for_label }}', this)"
+                                        aria-label="Show password">
+                                    👁
+                                </button>
+                            </div>
+
+                        {% else %}
+
+                            {{ field }}
+
+                        {% endif %}
+
+                        {% if field.help_text %}
+                            <small>{{ field.help_text|safe }}</small>
+                        {% endif %}
+
+                        {% for error in field.errors %}
+                            <small class="field-error">
+                                {{ error }}
+                            </small>
+                        {% endfor %}
+
+                    </label>
+
+                {% endfor %}
+
+                <button type="submit" class="auth-submit">
+                    CREATE ACCOUNT
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already registered?
+                <a href="{% url 'login' %}">Login here</a>
+            </p>
+
+            <div class="auth-bottom-text">
+                FOODIE · EAT GOOD, FEELS GOOD
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+function togglePassword(inputId, button) {
+    const input = document.getElementById(inputId);
+
+    if (input.type === "password") {
+        input.type = "text";
+        button.textContent = "🙈";
+        button.setAttribute("aria-label", "Hide password");
+    } else {
+        input.type = "password";
+        button.textContent = "👁";
+        button.setAttribute("aria-label", "Show password");
+    }
+}
+
+/* Automatically focus First Name, not Username */
+document.addEventListener("DOMContentLoaded", function () {
+
+    const firstNameInput =
+        document.querySelector('input[name="first_name"]');
+
+    if (firstNameInput) {
+        firstNameInput.focus();
+    }
+
+});
+</script>
+
+{% endblock %}
